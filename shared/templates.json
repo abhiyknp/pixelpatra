@@ -1,237 +1,238 @@
 {
- "templates": [
-  {
-   "id": "portfolio",
-   "name": "Portfolio",
-   "cats": "portfolio 3d",
-   "tag": "Portfolio · 3D",
-   "img": "portfolio",
-   "files": 25000,
-   "setup": 2499,
-   "desc": "A personal site whose name is built from thousands of particles that react to your pointer, then scatter into a galaxy as you scroll. Projects, about and contact.",
-   "url": "../Sample_3/index.html",
-   "group": "Portfolios",
-   "note": "A portfolio whose name is made of thousands of particles. Move the pointer through them, then scroll: they scatter into a galaxy.",
-   "owner": false,
-   "best": "Designers, developers and freelancers who want to be remembered",
-   "has": {
-    "anim": 1,
-    "shop": 0,
-    "owner": 0,
-    "app": 0
-   },
-   "try": "Move your pointer over the name, scroll to turn it into a galaxy, then open a project."
+  "templates": [
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "cats": "portfolio 3d",
+      "tag": "Portfolio · 3D",
+      "img": "portfolio",
+      "files": 20000,
+      "setup": 2499,
+      "desc": "A personal site whose name is built from thousands of particles that react to your pointer, then scatter into a galaxy as you scroll. Projects, about and contact.",
+      "url": "../Sample_3/index.html",
+      "group": "Portfolios",
+      "note": "A portfolio whose name is made of thousands of particles. Move the pointer through them, then scroll: they scatter into a galaxy.",
+      "owner": false,
+      "best": "Designers, developers and freelancers who want to be remembered",
+      "has": {
+        "anim": 1,
+        "shop": 0,
+        "owner": 0,
+        "app": 0
+      },
+      "try": "Move your pointer over the name, scroll to turn it into a galaxy, then open a project."
+    },
+    {
+      "id": "ba",
+      "name": "Professional Portfolio",
+      "cats": "portfolio",
+      "tag": "Portfolio · Knowledge base",
+      "img": "ba",
+      "files": 45000,
+      "setup": 9999,
+      "desc": "A working portfolio for analysts and consultants: a chaos-to-clarity scroll intro, a searchable skills library, case studies, sample deliverables, interactive decision scenarios and a process puzzle.",
+      "url": "../Sample_4/index.html",
+      "group": "Portfolios",
+      "note": "A working portfolio: scroll intro, 42-skill library, case studies, sample deliverables, decision scenarios and a process puzzle. Press / to search.",
+      "owner": false,
+      "best": "Analysts, consultants and job seekers who want to show how they think",
+      "has": {
+        "anim": 1,
+        "shop": 0,
+        "owner": 0,
+        "app": 0
+      },
+      "try": "Skip the intro, search the skills library, then open a case study."
+    },
+    {
+      "id": "sample1",
+      "name": "Gift Shop",
+      "cats": "ecommerce",
+      "tag": "E-commerce",
+      "img": "giftshop",
+      "files": 30000,
+      "setup": 14999,
+      "desc": "A complete online shop: cart, UPI and card payments, orders, GST invoices, coupons and rewards, and an Owner view where the owner runs the shop while the brand and tax details stay locked.",
+      "url": "../Sample_1/index.html",
+      "group": "Shops",
+      "note": "A complete shop: cart, test payments, orders, invoices and a locked Owner view. Everything you change stays in this browser.",
+      "owner": true,
+      "best": "Small online shops: gifts, candles, crafts, food and more",
+      "has": {
+        "anim": 0,
+        "shop": 1,
+        "owner": 1,
+        "app": 1
+      },
+      "try": "Add a gift to the cart and check out with the test payment, then open Owner view."
+    },
+    {
+      "id": "house",
+      "name": "3D House Shop",
+      "cats": "ecommerce 3d",
+      "tag": "E-commerce · 3D",
+      "img": "house",
+      "files": 50000,
+      "setup": 19999,
+      "desc": "The same full shop, opening with a scroll-driven walk through a 3D house. Products sit in the rooms; visitors step in and shop.",
+      "url": "../House_3D_Prototype/index.html",
+      "group": "Shops",
+      "note": "The same shop, opening with a scroll-driven 3D walk through a house. Use Home page above to switch between the walk and the gift shop.",
+      "owner": true,
+      "best": "Shops that want a memorable, walk-through first impression",
+      "has": {
+        "anim": 1,
+        "shop": 1,
+        "owner": 1,
+        "app": 1
+      },
+      "try": "Choose Home page, Foyer, scroll through the house, then open Owner view."
+    },
+    {
+      "id": "intros",
+      "name": "Scroll Openings",
+      "cats": "3d",
+      "tag": "Animated",
+      "img": "intros",
+      "files": 35000,
+      "setup": 6999,
+      "desc": "Three scroll-driven homepage openings: plaster arches that light up, a candle poured and lit, a 3D home tour. Drop one into any site.",
+      "url": "../kits/scroll-intros/index.html",
+      "group": "Immersive openings",
+      "note": "Three scroll-driven openings. Use Opening above to switch, then scroll the homepage.",
+      "owner": true,
+      "best": "Shops and brands that want a cinematic scroll opening",
+      "has": {
+        "anim": 1,
+        "shop": 1,
+        "owner": 1,
+        "app": 1
+      },
+      "try": "Switch Opening above, scroll the home page, then open Owner view."
+    },
+    {
+      "id": "oil",
+      "name": "Product Website",
+      "cats": "business 3d",
+      "tag": "Product site · Film",
+      "img": "oil",
+      "files": 40000,
+      "setup": 9999,
+      "desc": "For makers and factories: a scroll-controlled seed-to-bottle film, online ordering, dealer enquiries and quality records.",
+      "url": "../Sample_2/index.html",
+      "group": "Business",
+      "note": "Scroll the film: field, sunflower, seeds, press, oil, bottles. Then orders, dealer enquiries and quality records.",
+      "owner": false,
+      "best": "Factories and makers who sell to dealers and shops: oil, spices, grains",
+      "has": {
+        "anim": 1,
+        "shop": 1,
+        "owner": 0,
+        "app": 0
+      },
+      "try": "Scroll the film from seed to bottle, then send a dealer enquiry."
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel Intros",
+      "cats": "3d",
+      "tag": "Animated · Effects",
+      "img": "pixel",
+      "files": 20000,
+      "setup": 5999,
+      "desc": "Four opening effects for any website: a tear-open pixel cloth, pictures that build pixel by pixel, a pinned browser tour and a tear-off price tag.",
+      "url": "../Sample_5/index.html",
+      "group": "Immersive openings",
+      "note": "Four effects: tear the cloth, scroll to build the pictures, scroll the pinned browser tour, and tear off the price tag.",
+      "owner": false,
+      "best": "Any site that needs a striking opening effect",
+      "has": {
+        "anim": 1,
+        "shop": 0,
+        "owner": 0,
+        "app": 0
+      },
+      "try": "Tear the cloth, scroll to build the pictures, then try the tear-off price tag."
+    },
+    {
+      "id": "records",
+      "name": "Records Dashboard",
+      "cats": "business",
+      "tag": "Business tool",
+      "img": "records",
+      "files": 50000,
+      "setup": 8999,
+      "desc": "A dashboard for student, staff or customer records: add, edit, delete, search, sort, filter and export, with charts and a phone-friendly layout.",
+      "url": "../Sample_6/index.html",
+      "group": "Business",
+      "note": "Add, edit, delete, search, sort and export records. Try the Add button, then reload: your changes stay in this browser.",
+      "owner": false,
+      "best": "Schools, clinics and small offices that keep lists of people",
+      "has": {
+        "anim": 0,
+        "shop": 0,
+        "owner": 0,
+        "app": 0
+      },
+      "try": "Add a student, search, sort, export, then reload: your changes stay."
+    }
+  ],
+  "addons": [
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "note": "Visitor and sales reports you can read at a glance",
+      "price": 50000
+    },
+    {
+      "id": "shipping",
+      "label": "Shipping service",
+      "note": "Courier rates, delivery PIN check and order tracking",
+      "price": 30000
+    },
+    {
+      "id": "ordering",
+      "label": "Online ordering",
+      "note": "Cart and checkout so customers can order on the site",
+      "price": 40000
+    },
+    {
+      "id": "payments",
+      "label": "Payments",
+      "note": "UPI and card payments through a payment gateway",
+      "price": 20000
+    },
+    {
+      "id": "blog",
+      "label": "Blog or journal",
+      "note": "Write and publish articles from the Owner view",
+      "price": 15000
+    },
+    {
+      "id": "lang",
+      "label": "More than one language",
+      "note": "The site in two or more languages",
+      "price": 25000
+    },
+    {
+      "id": "hosting",
+      "label": "Domain and hosting help",
+      "note": "We register the domain and put the site live",
+      "price": 5000
+    },
+    {
+      "id": "brand",
+      "label": "Logo and branding",
+      "note": "A logo, colours and fonts made for you",
+      "price": 15000
+    }
+  ],
+  "addons_note": "Placeholder amounts: edit these in shared/templates.json, then run python3 tools/make-pages.py.",
+  "setup_fee": {
+    "percent": 30,
+    "min": 10000,
+    "round": 500,
+    "note": "Setup & launch = the template price plus this fee (a percentage of the template price, with a minimum, rounded to the nearest amount). Change the numbers here and run python3 tools/make-pages.py."
   },
-  {
-   "id": "ba",
-   "name": "Professional Portfolio",
-   "cats": "portfolio",
-   "tag": "Portfolio · Knowledge base",
-   "img": "ba",
-   "files": 45000,
-   "setup": 9999,
-   "desc": "A working portfolio for analysts and consultants: a chaos-to-clarity scroll intro, a searchable skills library, case studies, sample deliverables, interactive decision scenarios and a process puzzle.",
-   "url": "../Sample_4/index.html",
-   "group": "Portfolios",
-   "note": "A working portfolio: scroll intro, 42-skill library, case studies, sample deliverables, decision scenarios and a process puzzle. Press / to search.",
-   "owner": false,
-   "best": "Analysts, consultants and job seekers who want to show how they think",
-   "has": {
-    "anim": 1,
-    "shop": 0,
-    "owner": 0,
-    "app": 0
-   },
-   "try": "Skip the intro, search the skills library, then open a case study."
-  },
-  {
-   "id": "sample1",
-   "name": "Gift Shop",
-   "cats": "ecommerce",
-   "tag": "E-commerce",
-   "img": "giftshop",
-   "files": 30000,
-   "setup": 14999,
-   "desc": "A complete online shop: cart, UPI and card payments, orders, GST invoices, coupons and rewards, and an Owner view where the owner runs the shop while the brand and tax details stay locked.",
-   "url": "../Sample_1/index.html",
-   "group": "Shops",
-   "note": "A complete shop: cart, test payments, orders, invoices and a locked Owner view. Everything you change stays in this browser.",
-   "owner": true,
-   "best": "Small online shops: gifts, candles, crafts, food and more",
-   "has": {
-    "anim": 0,
-    "shop": 1,
-    "owner": 1,
-    "app": 1
-   },
-   "try": "Add a gift to the cart and check out with the test payment, then open Owner view."
-  },
-  {
-   "id": "house",
-   "name": "3D House Shop",
-   "cats": "ecommerce 3d",
-   "tag": "E-commerce · 3D",
-   "img": "house",
-   "files": 50000,
-   "setup": 19999,
-   "desc": "The same full shop, opening with a scroll-driven walk through a 3D house. Products sit in the rooms; visitors step in and shop.",
-   "url": "../House_3D_Prototype/index.html",
-   "group": "Shops",
-   "note": "The same shop, opening with a scroll-driven 3D walk through a house. Use Home page above to switch between the walk and the gift shop.",
-   "owner": true,
-   "best": "Shops that want a memorable, walk-through first impression",
-   "has": {
-    "anim": 1,
-    "shop": 1,
-    "owner": 1,
-    "app": 1
-   },
-   "try": "Choose Home page, Foyer, scroll through the house, then open Owner view."
-  },
-  {
-   "id": "intros",
-   "name": "Scroll Openings",
-   "cats": "3d",
-   "tag": "Animated",
-   "img": "intros",
-   "files": 35000,
-   "setup": 6999,
-   "desc": "Three scroll-driven homepage openings: plaster arches that light up, a candle poured and lit, a 3D home tour. Drop one into any site.",
-   "url": "../kits/scroll-intros/index.html",
-   "group": "Immersive openings",
-   "note": "Three scroll-driven openings. Use Opening above to switch, then scroll the homepage.",
-   "owner": true,
-   "best": "Shops and brands that want a cinematic scroll opening",
-   "has": {
-    "anim": 1,
-    "shop": 1,
-    "owner": 1,
-    "app": 1
-   },
-   "try": "Switch Opening above, scroll the home page, then open Owner view."
-  },
-  {
-   "id": "oil",
-   "name": "Product Website",
-   "cats": "business 3d",
-   "tag": "Product site · Film",
-   "img": "oil",
-   "files": 40000,
-   "setup": 9999,
-   "desc": "For makers and factories: a scroll-controlled seed-to-bottle film, online ordering, dealer enquiries and quality records.",
-   "url": "../Sample_2/index.html",
-   "group": "Business",
-   "note": "Scroll the film: field, sunflower, seeds, press, oil, bottles. Then orders, dealer enquiries and quality records.",
-   "owner": false,
-   "best": "Factories and makers who sell to dealers and shops: oil, spices, grains",
-   "has": {
-    "anim": 1,
-    "shop": 1,
-    "owner": 0,
-    "app": 0
-   },
-   "try": "Scroll the film from seed to bottle, then send a dealer enquiry."
-  },
-  {
-   "id": "pixel",
-   "name": "Pixel Intros",
-   "cats": "3d",
-   "tag": "Animated · Effects",
-   "img": "pixel",
-   "files": 20000,
-   "setup": 5999,
-   "desc": "Four opening effects for any website: a tear-open pixel cloth, pictures that build pixel by pixel, a pinned browser tour and a tear-off price tag.",
-   "url": "../Sample_5/index.html",
-   "group": "Immersive openings",
-   "note": "Four effects: tear the cloth, scroll to build the pictures, scroll the pinned browser tour, and tear off the price tag.",
-   "owner": false,
-   "best": "Any site that needs a striking opening effect",
-   "has": {
-    "anim": 1,
-    "shop": 0,
-    "owner": 0,
-    "app": 0
-   },
-   "try": "Tear the cloth, scroll to build the pictures, then try the tear-off price tag."
-  },
-  {
-   "id": "records",
-   "name": "Records Dashboard",
-   "cats": "business",
-   "tag": "Business tool",
-   "img": "records",
-   "files": 50000,
-   "setup": 8999,
-   "desc": "A dashboard for student, staff or customer records: add, edit, delete, search, sort, filter and export, with charts and a phone-friendly layout.",
-   "url": "../Sample_6/index.html",
-   "group": "Business",
-   "note": "Add, edit, delete, search, sort and export records. Try the Add button, then reload: your changes stay in this browser.",
-   "owner": false,
-   "best": "Schools, clinics and small offices that keep lists of people",
-   "has": {
-    "anim": 0,
-    "shop": 0,
-    "owner": 0,
-    "app": 0
-   },
-   "try": "Add a student, search, sort, export, then reload: your changes stay."
-  }
- ],
- "addons": [
-  {
-   "id": "analytics",
-   "label": "Analytics",
-   "note": "Visitor and sales reports you can read at a glance",
-   "price": 50000
-  },
-  {
-   "id": "shipping",
-   "label": "Shipping service",
-   "note": "Courier rates, delivery PIN check and order tracking",
-   "price": 30000
-  },
-  {
-   "id": "ordering",
-   "label": "Online ordering",
-   "note": "Cart and checkout so customers can order on the site",
-   "price": 40000
-  },
-  {
-   "id": "payments",
-   "label": "Payments",
-   "note": "UPI and card payments through a payment gateway",
-   "price": 20000
-  },
-  {
-   "id": "blog",
-   "label": "Blog or journal",
-   "note": "Write and publish articles from the Owner view",
-   "price": 15000
-  },
-  {
-   "id": "lang",
-   "label": "More than one language",
-   "note": "The site in two or more languages",
-   "price": 25000
-  },
-  {
-   "id": "hosting",
-   "label": "Domain and hosting help",
-   "note": "We register the domain and put the site live",
-   "price": 5000
-  },
-  {
-   "id": "brand",
-   "label": "Logo and branding",
-   "note": "A logo, colours and fonts made for you",
-   "price": 15000
-  }
- ],
- "addons_note": "Placeholder amounts: edit these in shared/templates.json, then run python3 tools/make-pages.py.",
- "setup_fee": {
-  "percent": 20,
-  "min": 5000,
-  "round": 500,
-  "note": "Setup & launch = the template price plus this fee (a percentage of the template price, with a minimum, rounded to the nearest amount). Change the numbers here and run python3 tools/make-pages.py."
- }
+  "custom_from": 69900
 }

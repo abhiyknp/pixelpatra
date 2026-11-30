@@ -14,7 +14,8 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(f'{ROOT}/shared/templates.json', encoding='utf-8'))
 TEMPLATES = DATA['templates']
-FEE = DATA.get('setup_fee', {'percent': 20, 'min': 5000, 'round': 500})
+FEE = DATA.get('setup_fee', {'percent': 30, 'min': 10000, 'round': 500})
+CUSTOM_FROM = DATA.get('custom_from', 69900)
 def _fee(price): return max(FEE['min'], int(round(price * FEE['percent'] / 100 / FEE['round'])) * FEE['round'])
 for _t in TEMPLATES: _t['fee'] = _fee(_t['files']); _t['setup'] = _t['files'] + _t['fee']  # Setup & launch = template price + the setup fee
 CREDITS = json.load(open(f'{ROOT}/shared/credits.json', encoding='utf-8'))
@@ -103,7 +104,7 @@ page('how-it-works', 'How it works', 'From first look to a live website: explore
 <div class="pkgs">
   <div class="pkg"><h3>Template files</h3><p class="from">from {inr(min_files)}</p><ul><li>The complete website files of the template you choose</li><li>A short written guide to put in your own name, photos and text</li><li>Everything runs on ordinary hosting, no server needed</li></ul></div>
   <div class="pkg"><h3>Setup &amp; launch</h3><p class="from">from {inr(min_setup)}</p><ul><li>We add your name, logo, colours, photos and text</li><li>We connect your domain and put the site live</li><li>Two rounds of changes after you review it</li></ul></div>
-  <div class="pkg"><h3>Custom build</h3><p class="from">On request</p><ul><li>Changes to a template's layout or features, or a new page type</li><li>We agree the scope and price with you in writing first</li><li>Best for a business with specific needs</li></ul></div>
+  <div class="pkg"><h3>Custom build</h3><p class="from">from {inr(CUSTOM_FROM)}</p><ul><li>Changes to a template's layout or features, or a new page type</li><li>Includes a back end where you need one (accounts, payments, orders)</li><li>We agree the final scope and price with you in writing first</li><li>Best for a business with specific needs</li></ul></div>
 </div>
 <div class="prose">
 <h2>What you get after launch</h2>
@@ -215,7 +216,7 @@ quote_body = f'''
       <div class="mk-cap"><small>Your site, as it will look</small><b id="tp-name"></b><span id="tp-tag"></span><a href="compare.html">Not sure? Compare them</a></div>
     </div>
     <div class="field" hidden><label for="q-package">Package</label><select id="q-package" name="package"><option value="Template files">Template files</option><option value="Setup &amp; launch">Setup &amp; launch</option><option value="Custom build">Custom build</option></select></div>
-    <div class="pkgpick" id="pkgpick" role="radiogroup" aria-label="How much help do you want?" data-minfiles="{min_files}" data-minsetup="{min_setup}">
+    <div class="pkgpick" id="pkgpick" role="radiogroup" aria-label="How much help do you want?" data-customfrom="{CUSTOM_FROM}" data-minfiles="{min_files}" data-minsetup="{min_setup}">
       <button type="button" role="radio" data-val="Template files"><b>Template files</b><em>You set it up yourself</em><strong class="pp" data-k="files"></strong><ul><li>The complete website files</li><li>A written guide to add your name, photos and text</li><li>Runs on ordinary hosting</li></ul></button>
       <button type="button" role="radio" data-val="Setup &amp; launch"><span class="ribbon">Easiest</span><b>Setup &amp; launch</b><em>We do it all for you</em><strong class="pp" data-k="setup"></strong><ul><li>We add your name, logo, colours, photos and text</li><li>We connect your domain and put it live</li><li>Two rounds of changes after you review it</li></ul></button>
       <button type="button" role="radio" data-val="Custom build"><b>Custom build</b><em>Made around your needs</em><strong class="pp" data-k="custom"></strong><ul><li>Changes to layout, features or a new page type</li><li>Scope and price agreed with you in writing first</li><li>Best for specific needs</li></ul></button>
@@ -301,7 +302,7 @@ page('compare', 'Compare and choose', 'Compare all Pixelpatra templates side by 
 <section class="finder" aria-labelledby="f-h"><h2 id="f-h" class="sr">Which template suits me?</h2><div id="finder" tabindex="-1" aria-live="polite"></div></section>
 <h2>All templates side by side</h2>
 <div class="cmp-wrap" tabindex="0" role="region" aria-label="Template comparison. Scrolls sideways on small screens."><table class="cmp"><thead><tr><th scope="col">Template</th><th scope="col">Best for</th><th scope="col">Animation or 3D</th><th scope="col">Online shop</th><th scope="col">Owner view</th><th scope="col">Installed-app view</th><th scope="col">Files from</th><th scope="col">Setup from</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
-<p class="cmp-note">Setup &amp; launch is the template price plus a setup fee, and grows with the extra services you choose. A Custom build has no fixed price: it is priced from your needs. <a href="quote.html">Request a quote</a> for any of them.</p>
+<p class="cmp-note">Setup &amp; launch is the template price plus a setup fee, and grows with the extra services you choose. A Custom build starts from {inr(CUSTOM_FROM)} and the final price depends on what you need. <a href="quote.html">Request a quote</a> for any of them.</p>
 """, extra_head=CMP_CSS, extra_foot=FINDER_JS)
 
 # ---------------------------------------------------------------- 404, sitemap, robots
