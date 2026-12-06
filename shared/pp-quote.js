@@ -21,7 +21,7 @@
     form.classList.toggle('nopr', pkg === 'Custom build'); // a custom build has no fixed amounts, so the service prices are hidden
     if (pkg === 'Custom build') {
       var esc2 = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-      estBox.innerHTML = '<h3>Custom build</h3><p>The price of a custom build depends on what you need. We do not set an amount in advance: tell us what you want, and we agree the scope and the price with you in writing before any work starts.</p>' +
+      estBox.innerHTML = '<h3>Custom build</h3><p>Custom builds start from ' + inr(+$('#pkgpick').dataset.customfrom) + ', and the final price depends on what you need. Tell us what you want, and we agree the scope and the price with you in writing before any work starts.</p>' +
         (picked.length ? '<p class="est-note">Services you would like included: ' + picked.map(esc2).join(', ') + '.</p>' : '');
       cur = { lines: [], base: null, total: 0, pkg: pkg, template: opt ? opt.value : '', picked: picked, custom: true }; var act0 = $('#q-est-actions'); if (act0) act0.hidden = false;
       lastEst = 'Custom build: priced after we agree the scope'; if (estField) estField.value = lastEst; return;
@@ -47,7 +47,7 @@
   function escH(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function sheetHtml(r) {
     var who = [$('#q-name').value.trim(), $('#q-org').value.trim(), $('#q-email').value.trim(), $('#q-phone').value.trim()].filter(Boolean).map(escH).join(' · ') || 'Not filled in yet';
-    var rows = cur.custom ? '<tr><td>Custom build: the price depends on what you need, so no amount is set in advance. We agree the scope and the price with you in writing before any work starts.</td><td></td></tr>' + (cur.picked.length ? '<tr><td>Services you would like included: ' + cur.picked.map(escH).join(', ') + '</td><td></td></tr>' : '')
+    var rows = cur.custom ? '<tr><td>Custom build: starts from ' + inr(+$('#pkgpick').dataset.customfrom) + '; the final price depends on what you need. We agree the scope and the price with you in writing before any work starts.</td><td></td></tr>' + (cur.picked.length ? '<tr><td>Services you would like included: ' + cur.picked.map(escH).join(', ') + '</td><td></td></tr>' : '')
       : cur.lines.map(function (l) { return '<tr><td>' + (l[2] ? '+ ' : '') + escH(l[0]) + '</td><td class="amt">' + inr(l[1]) + '</td></tr>'; }).join('');
     var total = cur.custom ? '' : '<tr class="tot"><td>' + (cur.base === null ? 'Extra services' : 'Estimated total') + '</td><td class="amt">' + inr(cur.total) + '</td></tr>';
     var contact = [C.email, C.whatsapp ? 'WhatsApp +' + C.whatsapp : ''].filter(Boolean).map(escH).join(' · ');
@@ -64,7 +64,7 @@
   function mailEstimate() {
     if (!cur) estimate(); if (!cur) return;
     var em = $('#q-email').value.trim(), to = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? em : '';
-    var lines = cur.custom ? ['Custom build: the price depends on what you need. We agree the scope and the price in writing before any work starts.'].concat(cur.picked.length ? ['Services you would like included: ' + cur.picked.join(', ')] : [])
+    var lines = cur.custom ? ['Custom build: starts from ' + inr(+$('#pkgpick').dataset.customfrom) + '; the final price depends on what you need. We agree the scope and the price in writing before any work starts.'].concat(cur.picked.length ? ['Services you would like included: ' + cur.picked.join(', ')] : [])
       : cur.lines.map(function (l) { return (l[2] ? '+ ' : '') + l[0] + ': ' + inr(l[1]); }).concat(['', (cur.base === null ? 'Extra services: ' : 'Estimated total: ') + inr(cur.total)]);
     var body = ['Pixelpatra estimate', 'Template: ' + (cur.template || 'not chosen yet'), 'Package: ' + cur.pkg, ''].concat(lines, ['', 'This is an estimate, not a quote. We confirm the exact price in your quote.', 'Request a quote: ' + location.origin + location.pathname.replace(/[^/]*$/, '') + 'quote.html']).join('\n');
     var url = 'mailto:' + to + '?subject=' + encodeURIComponent('Your Pixelpatra estimate') + '&body=' + encodeURIComponent(body);
@@ -269,7 +269,7 @@
     [].forEach.call(box.querySelectorAll('button'), function (b) {
       var on = b.dataset.val === sel; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; b.classList.toggle('on', on);
       var pp = b.querySelector('.pp'), k = pp.dataset.k;
-      pp.textContent = k === 'custom' ? 'Priced after we talk' : k === 'files' ? (f ? inr(f) : 'from ' + inr(+box.dataset.minfiles)) : (f ? inr(f + fee) : 'from ' + inr(+box.dataset.minsetup));
+      pp.textContent = k === 'custom' ? 'from ' + inr(+box.dataset.customfrom) : k === 'files' ? (f ? inr(f) : 'from ' + inr(+box.dataset.minfiles)) : (f ? inr(f + fee) : 'from ' + inr(+box.dataset.minsetup));
     });
   }
   function peekUpdate() {

@@ -7,7 +7,7 @@ After any change below, run `python3 tools/make-pages.py`, then `sh tools/build-
 | Template prices (Template files) | `shared/templates.json`, the `files` number of each template |
 | Setup & launch fee | `shared/templates.json`, `setup_fee` (percent, minimum, rounding). Setup & launch = template price + this fee |
 | Extra services and their amounts | `shared/templates.json`, `addons` |
-| Custom build | has no price by design; it is quoted from the customer's needs |
+| Custom build | shown as "from" price (custom_from in templates.json); final price agreed in writing from the customer's needs |
 | UPI ID customers pay to | `shared/pp-config.js`, `upi.id` (empty it to hide the payment step) |
 | WhatsApp, email, Instagram | `shared/pp-config.js` (empty means hidden) |
 | Explorer reward text | `shared/pp-config.js`, `reward.text` |
