@@ -50,7 +50,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),copy=document.getElementById('copy');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ST=3,W,H,dpr,P=[],ptr={x:-1e4,y:-1e4,on:false},t0=0,halo={x:0,y:0,r:0};
-const img=new Image();img.src='portrait.jpg';
+const img=new Image();img.src='portrait.webp';let photo={x:0,y:0,w:0,h:0},sharp=0,lastTouch=-9;
 // Crowd colours: red caps, green, khadi white, diya gold.
 const CROWD=['#d7261e','#e8463a','#11934a','#0f7a3c','#fbf7ee','#f2b233'];
 
@@ -58,14 +58,13 @@ function targets(N){
   const mob=W<=760,o=document.createElement('canvas'),g=o.getContext('2d');o.width=W;o.height=H;
   const h=mob?Math.min(H*.62,W*1.18):H*.92,w=h*img.width/img.height;
   const ox=mob?(W-w)/2:W-w-W*.04,oy=mob?H*.04:H-h;
-  g.drawImage(img,ox,oy,w,h);
+  g.drawImage(img,ox,oy,w,h);photo={x:ox,y:oy,w,h};
   halo={x:ox+w*.53,y:oy+h*.24,r:h*.24};
   const d=g.getImageData(0,0,W,H).data,pts=[];
   ST=Math.max(2,Math.round(Math.sqrt(w*h*.55/N)));
-  for(let py=Math.max(0,(oy+h*.02)|0);py<Math.min(H,oy+h);py+=ST)for(let px=Math.max(0,ox|0);px<Math.min(W,ox+w);px+=ST){
+  for(let py=Math.max(0,oy|0);py<Math.min(H,oy+h);py+=ST)for(let px=Math.max(0,ox|0);px<Math.min(W,ox+w);px+=ST){
     const k=(py*W+px)*4,r=d[k],gg=d[k+1],b=d[k+2];
-    if(r>238&&gg>238&&b>238)continue;                                   // drop the white studio background
-    const fade=(py-oy)/h;if(fade>.8&&Math.random()<(fade-.8)*5)continue; // dissolve toward the bottom edge
+    if(d[k+3]<110)continue;                                              // background is already cut out
     const L=v=>Math.min(255,255*Math.pow(v/255,.85)*1.08)|0;
     pts.push([px+Math.random()*ST,py+Math.random()*ST,`rgb(${L(r)},${L(gg)},${L(b)})`]);
   }
@@ -74,7 +73,7 @@ function targets(N){
 }
 function init(){
   dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingQuality='high';
   const T=targets(W<=760?13000:18000);
   P=T.map(tg=>({x:Math.random()*W,y:H*.55+Math.random()*H*.5,vx:0,vy:0,tx:tg[0],ty:tg[1],c:tg[2],
     k:CROWD[Math.random()*CROWD.length|0],r:ST*(.8+Math.random()*.35),ph:Math.random()*6.28}));
@@ -93,6 +92,10 @@ function frame(now){
   if(t>3)copy.classList.add('on');
   x.clearRect(0,0,W,H);
   if(form>0)wheel(t,form);
+  const want=(t>4.2&&t-lastTouch>1.6)?1:0;sharp+=(want-sharp)*(want?.05:.25);   // settle into the real photo; touch breaks it back into the crowd
+  if(sharp>.01){x.globalAlpha=sharp;x.drawImage(img,photo.x,photo.y,photo.w,photo.h);x.globalAlpha=1;}
+  const pa=1-sharp;if(pa<.02){requestAnimationFrame(frame);return;}
+  x.globalAlpha=pa;
   for(const p of P){
     const fx=Math.sin(p.ph+t*.7+p.y*.005)*.4,fy=-.25+Math.cos(p.ph+t*.5+p.x*.004)*.3; // a crowd rising and swaying
     p.vx+=fx*(1-form)+(p.tx-p.x)*.014*form;p.vy+=fy*(1-form)+(p.ty-p.y)*.014*form;
@@ -103,9 +106,11 @@ function frame(now){
     x.fillStyle=form>.7&&far<14?p.c:p.k;
     x.fillRect(p.x,p.y,p.r,p.r);
   }
+  x.globalAlpha=1;
   requestAnimationFrame(frame);
 }
-const mv=e=>{const q=e.touches?e.touches[0]:e;ptr.x=q.clientX;ptr.y=q.clientY;};
+const mv=e=>{const q=e.touches?e.touches[0]:e;ptr.x=q.clientX;ptr.y=q.clientY;
+  if(q.clientX>photo.x&&q.clientX<photo.x+photo.w&&q.clientY>photo.y&&q.clientY<photo.y+photo.h)lastTouch=(performance.now()-t0)/1000;};
 addEventListener('pointermove',mv);addEventListener('touchmove',mv,{passive:true});
 addEventListener('pointerdown',e=>{ptr.on=true;mv(e)});addEventListener('pointerup',()=>{ptr.on=false;ptr.x=ptr.y=-1e4});
 addEventListener('pointerleave',()=>{ptr.x=ptr.y=-1e4});
