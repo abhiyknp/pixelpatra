@@ -259,5 +259,14 @@
   "license_url": "",
   "page": "",
   "where": "Shop samples: Mini Arch"
+ },
+ {
+  "file": "prototypes/jan-sagar/portrait.jpg",
+  "title": "Akhilesh Yadav (cropped).JPG",
+  "artist": "Osps2",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Akhilesh_Yadav_(cropped).JPG",
+  "where": "Concept demo: Jan Sagar hero"
  }
 ]
