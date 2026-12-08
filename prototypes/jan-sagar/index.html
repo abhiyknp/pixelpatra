@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jan Sagar: hero preview (demo)</title>
+<style>
+  html,body{margin:0;height:100%;background:#05060d;color:#f6e7c1;font-family:system-ui,"Noto Sans Devanagari",sans-serif;overflow:hidden}
+  canvas{filter:drop-shadow(0 0 6px rgba(255,170,60,.55));position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+  .copy{position:fixed;left:0;right:0;bottom:9vh;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+  .copy.on{opacity:1}
+  .hi{font-size:clamp(34px,7vw,84px);font-weight:800;letter-spacing:.02em;
+      background:linear-gradient(90deg,#ffb347,#fff1c9,#ffb347);background-size:200% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite}
+  .en{margin-top:6px;font-size:clamp(14px,2vw,20px);letter-spacing:.35em;text-transform:uppercase;color:#cdbb92}
+  .tag{position:fixed;top:14px;left:14px;font-size:12px;color:#8d8aa0;letter-spacing:.08em}
+  .hint{position:fixed;top:14px;right:14px;font-size:12px;color:#8d8aa0}
+  @keyframes sheen{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="tag">DEMO · fictional leader</div>
+<div class="hint">Touch / move to scatter</div>
+<div class="copy" id="copy">
+  <div class="hi">सेवा का सफ़र</div>
+  <div class="en">Arjun Pratap Singh · Demo</div>
+</div>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),copy=document.getElementById('copy');
+let W,H,dpr,P=[],ptr={x:-1e4,y:-1e4,on:false},t0=performance.now();
+const N=matchMedia('(max-width:700px)').matches?4200:8000;
+
+// Target shape: a stylised leader bust (head, shoulders, Nehru-jacket collar), drawn off-screen and sampled.
+function targets(){
+  const o=document.createElement('canvas'),s=Math.min(W,H*1.15)*0.62;o.width=W;o.height=H;
+  const g=o.getContext('2d'),cx=W/2,cy=H*0.44;
+  g.fillStyle='#fff';
+  g.beginPath();g.ellipse(cx,cy-s*0.22,s*0.15,s*0.19,0,0,7);g.fill();          // head
+  g.beginPath();g.ellipse(cx,cy-s*0.39,s*0.16,s*0.07,0,3.1,6.3);g.fill();        // hair
+  g.fillRect(cx-s*0.06,cy-s*0.06,s*0.12,s*0.08);                                // neck
+  g.beginPath();g.moveTo(cx-s*0.42,cy+s*0.42);                                  // shoulders
+  g.quadraticCurveTo(cx-s*0.40,cy+s*0.04,cx-s*0.08,cy+s*0.0);
+  g.lineTo(cx+s*0.08,cy+s*0.0);g.quadraticCurveTo(cx+s*0.40,cy+s*0.04,cx+s*0.42,cy+s*0.42);g.fill();
+  g.globalCompositeOperation='destination-out';                                 // jacket opening
+  g.beginPath();g.moveTo(cx-s*0.05,cy+s*0.02);g.lineTo(cx,cy+s*0.42);g.lineTo(cx+s*0.05,cy+s*0.02);g.fill();
+  const d=g.getImageData(0,0,W,H).data,pts=[];
+  const st=Math.max(2,Math.round(s/190));for(let py=0;py<H;py+=st)for(let px=0;px<W;px+=st)if(d[(py*W+px)*4+3]>128)pts.push([px+Math.random()*st,py+Math.random()*st]);
+  for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];}
+  return pts;
+}
+function init(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const T=targets();
+  P=Array.from({length:N},(_,i)=>{const tg=T[i%T.length]||[W/2,H/2];
+    return{x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,tx:tg[0],ty:tg[1],
+      h:Math.random()<.55?38:Math.random()<.5?28:200,r:Math.random()*1.6+1,ph:Math.random()*6.28}});
+  t0=performance.now();copy.classList.remove('on');
+}
+function frame(now){
+  const t=(now-t0)/1000,form=Math.min(Math.max((t-1.2)/1.8,0),1); // drift, then gather
+  if(t>3.2)copy.classList.add('on');
+  x.fillStyle='rgba(5,6,13,.35)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  for(const p of P){
+    const fx=Math.sin(p.ph+t*.6+p.y*.004)*.35,fy=Math.cos(p.ph+t*.5+p.x*.004)*.35; // crowd flow
+    p.vx+=fx*(1-form)+(p.tx-p.x)*.012*form; p.vy+=fy*(1-form)+(p.ty-p.y)*.012*form;
+    const dx=p.x-ptr.x,dy=p.y-ptr.y,d2=dx*dx+dy*dy,R=ptr.on?160:110;
+    if(d2<R*R){const f=(1-Math.sqrt(d2)/R)*6/Math.sqrt(d2+1);p.vx+=dx*f;p.vy+=dy*f;}
+    p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+    const tw=.55+.45*Math.sin(t*3+p.ph);
+    x.fillStyle=`hsla(${p.h},95%,${p.h>100?72:64}%,${.9*tw})`;
+    x.fillRect(p.x,p.y,p.r,p.r);
+  }
+  x.globalCompositeOperation='source-over';
+  requestAnimationFrame(frame);
+}
+const mv=e=>{const q=e.touches?e.touches[0]:e;ptr.x=q.clientX;ptr.y=q.clientY;};
+addEventListener('pointermove',mv);addEventListener('touchmove',mv,{passive:true});
+addEventListener('pointerdown',e=>{ptr.on=true;mv(e)});addEventListener('pointerup',()=>{ptr.on=false;ptr.x=ptr.y=-1e4});
+addEventListener('pointerleave',()=>{ptr.x=ptr.y=-1e4});
+addEventListener('resize',init);
+init();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
