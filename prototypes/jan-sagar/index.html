@@ -3,51 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Akhilesh Yadav · Jan Sagar concept demo</title>
 <meta name="robots" content="noindex,nofollow">
+<title>Akhilesh Yadav · Jan Sagar concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#05060d;color:#f6e7c1;font-family:system-ui,"Noto Sans Devanagari",sans-serif;overflow:hidden}
+  :root{--lal:#d7261e;--hara:#0f7a3c;--sham:#1c0705;--khet:#04170c;--diya:#f2b233;--khadi:#fbf7ee}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;color:var(--khadi);font-family:Mukta,system-ui,sans-serif;
+    background:linear-gradient(180deg,var(--sham) 0%,#2a0907 38%,#0a120a 62%,var(--khet) 100%)}
   canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-  .copy{position:fixed;left:0;right:0;bottom:6vh;padding:0 16px;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-  .copy.on{opacity:1}
-  .hi{font-size:clamp(34px,7vw,84px);font-weight:800;letter-spacing:.02em;
-      background:linear-gradient(90deg,#ffb347,#fff1c9,#ffb347);background-size:200% 100%;
-      -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite}
-  .en{margin-top:6px;font-size:clamp(14px,2vw,20px);letter-spacing:.06em;color:#cdbb92}
-  .tag{position:fixed;top:14px;left:14px;font-size:12px;color:#8d8aa0;letter-spacing:.08em}
-  .credit{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:#6f6c80}.credit a{color:#8d8aa0}
-  .hint{position:fixed;top:14px;right:14px;font-size:12px;color:#8d8aa0}
-  @media(max-width:700px){.hint{display:none}}
-  @keyframes sheen{to{background-position:-200% 0}}
+  .copy{position:fixed;z-index:2;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity 1.4s ease,transform 1.4s ease}
+  .copy.on{opacity:1;transform:none}
+  .name{margin:0;font-family:"Yatra One",serif;font-weight:400;line-height:1.02;font-size:clamp(52px,8.4vw,128px);
+    background:linear-gradient(180deg,#fff 0 46%,#ffd9cf 52%,var(--diya) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 24px rgba(215,38,30,.45))}
+  .role{margin:.6em 0 0;font-size:clamp(16px,1.6vw,21px);line-height:1.5;color:#efe2c9;max-width:30ch}
+  .made{margin:1.1em 0 0;font-size:clamp(14px,1.25vw,17px);color:var(--diya)}
+  .flag{display:block;width:96px;height:6px;margin:1.2em 0 0;border-radius:3px;background:linear-gradient(90deg,var(--lal) 50%,var(--hara) 50%)}
+  .tag,.credit{position:fixed;z-index:2;font-size:12px;color:#b9a99a}
+  .tag{top:14px;left:16px}
+  .credit{bottom:10px;right:16px}.credit a{color:inherit}
+  /* desktop: name left, portrait right */
+  .copy{left:7vw;top:50%;margin-top:-140px}
+  @media (max-width:760px){
+    .copy{left:0;right:0;top:auto;bottom:7vh;margin:0;padding:0 20px;text-align:center}
+    .role{margin-inline:auto}.flag{margin-inline:auto}
+    .credit{right:0;left:0;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){.copy{transition:none}}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="tag">CONCEPT DEMO by Pixelpatra · not an official website</div>
-<div class="credit">Photo: Osps2, <a href="https://commons.wikimedia.org/wiki/File:Akhilesh_Yadav_(cropped).JPG">CC BY 3.0</a>, Wikimedia Commons</div>
-<div class="hint">Touch / move to scatter</div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="tag">Concept demo by Pixelpatra. Not an official website.</div>
 <div class="copy" id="copy">
-  <div class="hi">अखिलेश यादव</div>
-  <div class="en">राष्ट्रीय अध्यक्ष, समाजवादी पार्टी · पूर्व मुख्यमंत्री, उत्तर प्रदेश</div>
+  <h1 class="name">अखिलेश<br>यादव</h1>
+  <p class="role">राष्ट्रीय अध्यक्ष, समाजवादी पार्टी<br>पूर्व मुख्यमंत्री, उत्तर प्रदेश</p>
+  <span class="flag" aria-hidden="true"></span>
+  <p class="made">जनता से बना चेहरा। छूकर देखिए।</p>
 </div>
+<div class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Shri_Akhilesh_Yadav.png">Wikimedia Commons</a>, CC0</div>
 <script>
 (()=>{
 const c=document.getElementById('c'),x=c.getContext('2d'),copy=document.getElementById('copy');
-let ST=3,W,H,dpr,P=[],ptr={x:-1e4,y:-1e4,on:false},t0=performance.now();
-const N=matchMedia('(max-width:700px)').matches?14000:16000;
-
-// Target: the portrait photo, sampled on a grid; each particle takes its pixel's colour.
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ST=3,W,H,dpr,P=[],ptr={x:-1e4,y:-1e4,on:false},t0=0,halo={x:0,y:0,r:0};
 const img=new Image();img.src='portrait.jpg';
-function targets(){
-  const o=document.createElement('canvas'),g=o.getContext('2d');
-  const h=Math.min(H*0.72,W*1.25),w=h*img.width/img.height;o.width=W;o.height=H;
-  const ox=(W-w)/2,oy=H*0.40-h/2;g.drawImage(img,ox,oy,w,h);
-  const d=g.getImageData(0,0,W,H).data,pts=[];ST=Math.max(2,Math.round(Math.sqrt(w*h/N)));const st=ST;
-  const cx=W/2,cy=oy+h*0.46,rx=w*0.50,ry=h*0.56;
-  for(let py=Math.max(0,oy|0);py<Math.min(H,oy+h);py+=st)for(let px=Math.max(0,ox|0);px<Math.min(W,ox+w);px+=st){
-    const e=((px-cx)/rx)**2+((py-cy)/ry)**2;if(e>1)continue;                     // oval vignette
-    if(Math.random()<(e-0.6)*2.5)continue;                                       // soft edge
-    const k=(py*W+px)*4,L=v=>Math.min(255,255*Math.pow(v/255,.7)*1.25)|0;pts.push([px+Math.random()*st,py+Math.random()*st,`rgb(${L(d[k]*1.08)},${L(d[k+1])},${L(d[k+2]*.95)})`]);
+// Crowd colours: red caps, green, khadi white, diya gold.
+const CROWD=['#d7261e','#e8463a','#11934a','#0f7a3c','#fbf7ee','#f2b233'];
+
+function targets(N){
+  const mob=W<=760,o=document.createElement('canvas'),g=o.getContext('2d');o.width=W;o.height=H;
+  const h=mob?Math.min(H*.62,W*1.18):H*.92,w=h*img.width/img.height;
+  const ox=mob?(W-w)/2:W-w-W*.04,oy=mob?H*.04:H-h;
+  g.drawImage(img,ox,oy,w,h);
+  halo={x:ox+w*.53,y:oy+h*.24,r:h*.24};
+  const d=g.getImageData(0,0,W,H).data,pts=[];
+  ST=Math.max(2,Math.round(Math.sqrt(w*h*.55/N)));
+  for(let py=Math.max(0,(oy+h*.02)|0);py<Math.min(H,oy+h);py+=ST)for(let px=Math.max(0,ox|0);px<Math.min(W,ox+w);px+=ST){
+    const k=(py*W+px)*4,r=d[k],gg=d[k+1],b=d[k+2];
+    if(r>238&&gg>238&&b>238)continue;                                   // drop the white studio background
+    const fade=(py-oy)/h;if(fade>.8&&Math.random()<(fade-.8)*5)continue; // dissolve toward the bottom edge
+    const L=v=>Math.min(255,255*Math.pow(v/255,.85)*1.08)|0;
+    pts.push([px+Math.random()*ST,py+Math.random()*ST,`rgb(${L(r)},${L(gg)},${L(b)})`]);
   }
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];}
   return pts;
@@ -55,24 +75,32 @@ function targets(){
 function init(){
   dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  const T=targets();
-  P=Array.from({length:T.length},(_,i)=>{const tg=T[i];
-    return{x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,tx:tg[0],ty:tg[1],c:tg[2],
-      h:[0,140,42][Math.random()*3|0],r:ST*(.8+Math.random()*.35),ph:Math.random()*6.28}});
-  t0=performance.now();copy.classList.remove('on');
+  const T=targets(W<=760?13000:18000);
+  P=T.map(tg=>({x:Math.random()*W,y:H*.55+Math.random()*H*.5,vx:0,vy:0,tx:tg[0],ty:tg[1],c:tg[2],
+    k:CROWD[Math.random()*CROWD.length|0],r:ST*(.8+Math.random()*.35),ph:Math.random()*6.28}));
+  t0=performance.now()-(still?6000:0);copy.classList.remove('on');
+}
+function wheel(t,a){ // the cycle wheel: a thin gold halo with turning spokes
+  x.save();x.globalAlpha=a;x.strokeStyle='rgba(242,178,51,.55)';x.lineWidth=1.2;
+  x.beginPath();x.arc(halo.x,halo.y,halo.r,0,7);x.stroke();
+  x.beginPath();x.arc(halo.x,halo.y,halo.r*.93,0,7);x.stroke();
+  x.strokeStyle='rgba(242,178,51,.18)';x.beginPath();
+  for(let i=0;i<36;i++){const q=i/36*6.283+t*.08;x.moveTo(halo.x,halo.y);x.lineTo(halo.x+Math.cos(q)*halo.r*.93,halo.y+Math.sin(q)*halo.r*.93);}
+  x.stroke();x.restore();
 }
 function frame(now){
-  const t=(now-t0)/1000,form=Math.min(Math.max((t-1.2)/1.8,0),1); // drift, then gather
-  if(t>3.2)copy.classList.add('on');
-  x.fillStyle='rgba(5,6,13,.35)';x.fillRect(0,0,W,H);
-    for(const p of P){
-    const fx=Math.sin(p.ph+t*.6+p.y*.004)*.35,fy=Math.cos(p.ph+t*.5+p.x*.004)*.35; // crowd flow
-    p.vx+=fx*(1-form)+(p.tx-p.x)*.012*form; p.vy+=fy*(1-form)+(p.ty-p.y)*.012*form;
-    const dx=p.x-ptr.x,dy=p.y-ptr.y,d2=dx*dx+dy*dy,R=ptr.on?160:110;
-    if(d2<R*R){const f=(1-Math.sqrt(d2)/R)*6/Math.sqrt(d2+1);p.vx+=dx*f;p.vy+=dy*f;}
+  const t=(now-t0)/1000,form=Math.min(Math.max((t-1)/2,0),1);
+  if(t>3)copy.classList.add('on');
+  x.clearRect(0,0,W,H);
+  if(form>0)wheel(t,form);
+  for(const p of P){
+    const fx=Math.sin(p.ph+t*.7+p.y*.005)*.4,fy=-.25+Math.cos(p.ph+t*.5+p.x*.004)*.3; // a crowd rising and swaying
+    p.vx+=fx*(1-form)+(p.tx-p.x)*.014*form;p.vy+=fy*(1-form)+(p.ty-p.y)*.014*form;
+    const dx=p.x-ptr.x,dy=p.y-ptr.y,d2=dx*dx+dy*dy,R=ptr.on?170:110;
+    if(d2<R*R){const f=(1-Math.sqrt(d2)/R)*7/Math.sqrt(d2+1);p.vx+=dx*f;p.vy+=dy*f;}
     p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
-    const tw=.75+.25*Math.sin(t*3+p.ph);
-    x.fillStyle=form>.6?p.c:`hsla(${p.h},85%,58%,${tw})`;
+    const far=Math.abs(p.tx-p.x)+Math.abs(p.ty-p.y);
+    x.fillStyle=form>.7&&far<14?p.c:p.k;
     x.fillRect(p.x,p.y,p.r,p.r);
   }
   requestAnimationFrame(frame);
@@ -81,7 +109,7 @@ const mv=e=>{const q=e.touches?e.touches[0]:e;ptr.x=q.clientX;ptr.y=q.clientY;};
 addEventListener('pointermove',mv);addEventListener('touchmove',mv,{passive:true});
 addEventListener('pointerdown',e=>{ptr.on=true;mv(e)});addEventListener('pointerup',()=>{ptr.on=false;ptr.x=ptr.y=-1e4});
 addEventListener('pointerleave',()=>{ptr.x=ptr.y=-1e4});
-addEventListener('resize',init);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(init,150)});
 img.onload=()=>{init();requestAnimationFrame(frame);};
 })();
 </script>
