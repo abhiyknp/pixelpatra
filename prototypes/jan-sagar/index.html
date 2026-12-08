@@ -50,7 +50,10 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),copy=document.getElementById('copy');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ST=3,W,H,dpr,P=[],ptr={x:-1e4,y:-1e4,on:false},t0=0,halo={x:0,y:0,r:0};
-const img=new Image();img.src='portrait.webp';let photo={x:0,y:0,w:0,h:0},sharp=0,lastTouch=-9;
+const img=new Image();img.src='portrait.webp';let photo={x:0,y:0,w:0,h:0},sharp=0,lastTouch=-9,par={x:0,y:0,tx:0,ty:0},PET=[];
+// Gulal and marigold specks that drift up once he has formed.
+function petals(){PET=Array.from({length:W<=760?45:90},()=>({x:Math.random()*W,y:H+Math.random()*H,v:.25+Math.random()*.6,s:1.5+Math.random()*2.5,ph:Math.random()*6.28,c:['#d7261e','#ff6a3d','#f2b233','#11934a','#ffd36b'][Math.random()*5|0]}));}
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){par.tx=Math.max(-1,Math.min(1,e.gamma/25));par.ty=Math.max(-1,Math.min(1,(e.beta-45)/25));}});
 // Crowd colours: red caps, green, khadi white, diya gold.
 const CROWD=['#d7261e','#e8463a','#11934a','#0f7a3c','#fbf7ee','#f2b233'];
 
@@ -77,7 +80,7 @@ function init(){
   const T=targets(W<=760?13000:18000);
   P=T.map(tg=>({x:Math.random()*W,y:H*.55+Math.random()*H*.5,vx:0,vy:0,tx:tg[0],ty:tg[1],c:tg[2],
     k:CROWD[Math.random()*CROWD.length|0],r:ST*(.8+Math.random()*.35),ph:Math.random()*6.28}));
-  t0=performance.now()-(still?6000:0);copy.classList.remove('on');
+  petals();t0=performance.now()-(still?6000:0);copy.classList.remove('on');
 }
 function wheel(t,a){ // the cycle wheel: a thin gold halo with turning spokes
   x.save();x.globalAlpha=a;x.strokeStyle='rgba(242,178,51,.55)';x.lineWidth=1.2;
@@ -91,9 +94,22 @@ function frame(now){
   const t=(now-t0)/1000,form=Math.min(Math.max((t-1)/2,0),1);
   if(t>3)copy.classList.add('on');
   x.clearRect(0,0,W,H);
-  if(form>0)wheel(t,form);
+  par.x+=(par.tx-par.x)*.06;par.y+=(par.ty-par.y)*.06;
+  const px=still?0:par.x*14,py=still?0:par.y*10;            // depth: he moves more than the halo
+  if(form>0){
+    const gx=halo.x+px*.4,gy=halo.y+halo.r*.9,gr=halo.r*2.4,G=x.createRadialGradient(gx,gy,0,gx,gy,gr); // red backlight
+    G.addColorStop(0,`rgba(215,38,30,${.38*form})`);G.addColorStop(.55,`rgba(120,20,16,${.16*form})`);G.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=G;x.fillRect(gx-gr,gy-gr,gr*2,gr*2);
+    x.save();x.translate(px*.4,py*.4);wheel(t,form);x.restore();
+  }
+  if(form>=1&&!still)for(const q of PET){                     // petals rise behind and around him
+    q.y-=q.v;q.x+=Math.sin(t*.8+q.ph)*.4;if(q.y<-10){q.y=H+10;q.x=Math.random()*W;}
+    x.globalAlpha=.55*Math.min(1,(H-q.y)/(H*.3));x.fillStyle=q.c;
+    x.beginPath();x.ellipse(q.x+px*.2,q.y,q.s,q.s*.6,t*.5+q.ph,0,7);x.fill();
+  }
+  x.globalAlpha=1;
   const want=(t>4.2&&t-lastTouch>1.6)?1:0;sharp+=(want-sharp)*(want?.05:.25);   // settle into the real photo; touch breaks it back into the crowd
-  if(sharp>.01){x.globalAlpha=sharp;x.drawImage(img,photo.x,photo.y,photo.w,photo.h);x.globalAlpha=1;}
+  if(sharp>.01){x.globalAlpha=sharp;x.drawImage(img,photo.x+px,photo.y+py,photo.w,photo.h);x.globalAlpha=1;}
   const pa=1-sharp;if(pa<.02){requestAnimationFrame(frame);return;}
   x.globalAlpha=pa;
   for(const p of P){
@@ -109,7 +125,7 @@ function frame(now){
   x.globalAlpha=1;
   requestAnimationFrame(frame);
 }
-const mv=e=>{const q=e.touches?e.touches[0]:e;ptr.x=q.clientX;ptr.y=q.clientY;
+const mv=e=>{const q=e.touches?e.touches[0]:e;ptr.x=q.clientX;ptr.y=q.clientY;if(!e.touches){par.tx=q.clientX/W*2-1;par.ty=q.clientY/H*2-1;}
   if(q.clientX>photo.x&&q.clientX<photo.x+photo.w&&q.clientY>photo.y&&q.clientY<photo.y+photo.h)lastTouch=(performance.now()-t0)/1000;};
 addEventListener('pointermove',mv);addEventListener('touchmove',mv,{passive:true});
 addEventListener('pointerdown',e=>{ptr.on=true;mv(e)});addEventListener('pointerup',()=>{ptr.on=false;ptr.x=ptr.y=-1e4});
