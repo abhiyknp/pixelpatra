@@ -276,7 +276,7 @@
   "license": "CC BY-SA 2.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Approaching-Yamuna01_Agra_Lucknow_Expressway_(33198644271).jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-metro",
@@ -285,16 +285,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lucknow_Metro_under_operation.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
- },
- {
-  "file": "ak-ekana",
-  "title": "LKO Intl Cricket Stadium.jpg",
-  "artist": "Wikiboy2364",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LKO_Intl_Cricket_Stadium.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-park",
@@ -303,16 +294,16 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Janeshwar_Mishra_Park.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
-  "file": "ak-girls",
-  "title": "School students -- girls -- at a school in Goa, India.jpg",
-  "artist": "Fredericknoronha",
+  "file": "ak-ekana",
+  "title": "LKO Intl Cricket Stadium.jpg",
+  "artist": "Wikiboy2364",
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:School_students_--_girls_--_at_a_school_in_Goa,_India.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "page": "https://commons.wikimedia.org/wiki/File:LKO_Intl_Cricket_Stadium.jpg",
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-field",
@@ -321,7 +312,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Mustard_Farm_in_Uttar_Pradesh.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-kannauj",
@@ -330,7 +321,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:The_City_of_Kannauj.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-rumi",
@@ -339,7 +330,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Rumi_Darwaza.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-rally",
@@ -348,7 +339,7 @@
   "license": "CC BY-SA 2.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Samajwadi_(Socialist)_Party_rally_-_Flickr_-_Al_Jazeera_English.jpg",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
  },
  {
   "file": "ak-cycle",
@@ -357,6 +348,15 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:SP_Flag.png",
-  "where": "Concept demo: Akhilesh Yadav living poster (prototypes/demo62)"
+  "where": "Political Portfolio template (prototypes/demo62)"
+ },
+ {
+  "file": "ak-music",
+  "title": "Vadodora (ISRC USUAN1400049).mp3",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vadodora_(ISRC_USUAN1400049).mp3",
+  "where": "Political Portfolio template (prototypes/demo62)"
  }
 ]

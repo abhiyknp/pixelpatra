@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>जन-संवाद · Concept demo by Pixelpatra</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Concept demo by Pixelpatra: news, yatra calendar and suggestion box. Not an official website.">
+<meta name="theme-color" content="#3a040c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#140105;color:#fff;font-family:Mukta,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+header{position:relative;overflow:hidden;padding:28px 6vw 70px;background:radial-gradient(60% 90% at 70% 0,#a20c24,#3a040c 70%)}
+header .sw{position:absolute;left:-5%;bottom:-6px;width:110%;height:90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(243,196,106,.6);text-decoration:none;font-weight:700}
+.top img{width:92px}
+header h1{font:400 clamp(40px,6vw,76px)/1.05 "Yatra One",serif;margin-top:24px;background:linear-gradient(180deg,#fff2c9,#e9b65a 60%,#b9842d);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{opacity:.85;max-width:560px}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:10px;background:rgba(20,1,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(243,196,106,.3)}
+nav.tabs a{min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:22px;text-decoration:none;font-weight:700}
+nav.tabs a.on{background:#c8102e}
+section{padding:56px 6vw;max-width:1200px;margin:0 auto}
+h2{font:400 clamp(30px,3.6vw,46px) "Yatra One",serif;color:#f3c46a}
+.lead{opacity:.75;margin:4px 0 24px}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.news a{display:block;text-decoration:none;padding:20px;border-radius:14px;background:linear-gradient(150deg,#5a0716,#2a0208);border:1px solid rgba(243,196,106,.35);transition:transform .3s,box-shadow .3s}
+.news a:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.4)}
+.news small{color:#f3c46a;font-weight:700;letter-spacing:.08em}.news h3{font-size:19px;margin:6px 0}.news span{opacity:.7;font-size:14px}
+.yatra{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+#map{width:100%;height:auto}
+#map path{fill:rgba(110,10,28,.55);stroke:#f3c46a;stroke-width:.8}
+#map .flag{cursor:pointer}#map .flag rect{transition:transform .3s}#map .flag:hover rect,#map .flag.on rect{transform:scale(1.25)}
+#map .route{fill:none;stroke:#f3c46a;stroke-width:3;stroke-dasharray:10 8;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+.ev{list-style:none;display:grid;gap:12px}
+.ev li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;background:rgba(90,7,22,.55);border:1px solid rgba(243,196,106,.3);cursor:pointer}
+.ev li.on{background:#c8102e}
+.ev .d{flex:none;width:64px;text-align:center;font:800 22px/1 Mukta;color:#f3c46a}.ev .d small{display:block;font-size:12px;font-weight:700;color:#fff}
+.ev b{display:block}.ev span{font-size:14px;opacity:.8}
+.demo{display:inline-block;margin-bottom:14px;padding:3px 12px;border-radius:12px;background:#f3c46a;color:#3a040c;font-weight:800;font-size:13px}
+.post{position:relative;max-width:720px;margin:0 auto;padding:34px 32px;border-radius:6px;background:#fbf3e2;color:#3a1a10;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity 1.2s}
+.post:before{content:"";position:absolute;inset:10px;border:2px dashed rgba(200,16,46,.35);pointer-events:none;border-radius:4px}
+.post .stamp{position:absolute;right:26px;top:22px;width:96px;padding:6px;background:#c8102e;border:3px dotted #fbf3e2;outline:2px solid #c8102e;transform:rotate(6deg)}
+.post .stamp img{width:100%;display:block;filter:brightness(10)}
+.post h3{font:400 30px "Yatra One";color:#c8102e}
+.post label{display:block;margin-top:14px;font-weight:700}
+.post input,.post select,.post textarea{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:0;border-bottom:2px solid #c9a46a;background:transparent;font:600 16px Mukta;color:#3a1a10}
+.post textarea{min-height:120px;resize:vertical;background:repeating-linear-gradient(transparent 0 31px,rgba(201,164,106,.5) 31px 32px)}
+.post button{margin-top:20px;min-height:48px;padding:0 28px;border-radius:24px;border:0;background:#c8102e;color:#fff;font:800 17px Mukta;cursor:pointer}
+.post.sent{transform:translate(60vw,-40vh) rotate(18deg) scale(.4);opacity:0}
+#sentmsg{text-align:center;margin-top:20px;color:#f3c46a;font-weight:700;min-height:24px}
+footer{padding:30px 6vw;text-align:center;font-size:12px;opacity:.6}
+@media (max-width:760px){.yatra{grid-template-columns:1fr}.post{padding:28px 20px}.post .stamp{width:64px;right:16px}header h1{margin-top:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><a class="back" href="index.html">← कहानी पर लौटें</a><img src="works/cycle-gold.png" alt=""></div>
+ <h1>जन-संवाद</h1><p>ताज़ा ख़बरें, आने वाली यात्राएँ, और आपकी बात — सीधे अखिलेश जी तक।</p>
+ <svg class="sw" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 40C300 10 600 80 1240 30" stroke="#c8102e" stroke-width="26" fill="none"/><path d="M-20 66C300 36 600 106 1240 56" stroke="#0b7a3b" stroke-width="16" fill="none"/><path d="M-20 80C300 50 600 120 1240 70" stroke="#e9b65a" stroke-width="2" fill="none"/></svg>
+</header>
+<nav class="tabs" aria-label="Sections"><a href="#news" class="on">ख़बरें</a><a href="#yatra">यात्रा</a><a href="#ask">अपनी बात</a></nav>
+
+<section id="news"><h2>ताज़ा ख़बरें</h2><p class="lead">पार्टी यह सूची एक साधारण फ़ाइल से अपडेट कर सकती है।</p><div class="news" id="nlist"></div></section>
+
+<section id="yatra"><h2>यात्रा कैलेंडर</h2><p class="lead">नक्शे पर झंडा छुइए — तारीख़, जगह और रास्ता।</p><span class="demo">उदाहरण · असली तारीख़ें पार्टी से मिलने पर</span>
+ <div class="yatra"><svg id="map" role="img" aria-label="यात्रा का नक्शा"></svg><ul class="ev" id="evl"></ul></div></section>
+
+<section id="ask"><h2>अपनी बात</h2><p class="lead">सुझाव, शिकायत या सपना — एक पोस्टकार्ड लिखिए।</p>
+ <form class="post" id="post"><div class="stamp"><img src="works/cycle-gold.png" alt=""></div><h3>प्रिय अखिलेश जी,</h3>
+  <label>आपका नाम<input name="n" required autocomplete="name"></label>
+  <label>ज़िला<select name="d" id="pd"></select></label>
+  <label>विषय<select name="t"><option>रोज़गार</option><option>शिक्षा</option><option>स्वास्थ्य</option><option>किसान</option><option>महिला सुरक्षा</option><option>सड़क/बिजली/पानी</option><option>अन्य</option></select></label>
+  <label>आपकी बात<textarea name="m" required maxlength="800"></textarea></label>
+  <button type="submit">पोस्टकार्ड भेजें ✉</button></form><p id="sentmsg" aria-live="polite"></p></section>
+
+<footer>Concept demo by Pixelpatra. Not an official website. · District map: Census 2011 boundaries (DataMeet).</footer>
+<script src="up-districts.js"></script>
+<script>
+const CONFIG={askEndpoint:''};
+const $=s=>document.querySelector(s);
+const NEWS=[['26 नवंबर 2026','सपा ने जारी किया "सत्ताईस का संकल्प: PDA का प्रण पत्र"','ऑल इंडिया रेडियो','https://newsonair.gov.in/samajwadi-party-releases-party-manifesto-for-upcoming-assembly-elections-2027/'],
+['27 नवंबर 2026','25 लाख सरकारी नौकरियाँ और 3 करोड़ रोज़गार का वादा','आउटलुक','https://www.outlookindia.com/elections/pda-prannpatra-samajwadi-party-manifesto-2027-up-assembly-elections-akhilesh-yadav-job-promises'],
+['27 नवंबर 2026','₹5 में भोजन, किसानों की कर्ज़माफ़ी, जातिगत जनगणना','बिज़नेस स्टैंडर्ड','https://www.business-standard.com/elections/assembly-election/samajwadi-party-manifesto-up-assembly-elections-2027-jobs-caste-census-126112700208_1.html'],
+['27 नवंबर 2026','युवाओं और वंचितों पर केंद्रित घोषणा-पत्र','न्यूज़ग्राम','https://www.newsgram.com/uttar-pradesh/2026/11/27/samajwadi-party-2027-manifesto']];
+$('#nlist').innerHTML=NEWS.map(([d,t,s,u])=>`<a href="${u}" target="_blank" rel="noopener"><small>${d}</small><h3>${t}</h3><span>स्रोत: ${s} ↗</span></a>`).join('');
+/* yatra: sample events (placeholders) */
+const EV=[['Lucknow','5','जन','लखनऊ','PDA संवाद सम्मेलन'],['Etawah','12','जन','इटावा / सैफई','युवा संवाद'],['Kannauj','19','जन','कन्नौज','किसान चौपाल'],['Varanasi','26','जन','वाराणसी','जन आशीर्वाद यात्रा'],['Gorakhpur','2','फ़र','गोरखपुर','रोज़गार संवाद'],['Agra','9','फ़र','आगरा','एक्सप्रेसवे यात्रा']];
+const U=window.UPD,C=Object.fromEntries(U.d.map(([n,,x,y])=>[n,[x,y]]));const sv=$('#map');sv.setAttribute('viewBox',`-10 -40 ${U.w+20} ${U.h+50}`);
+let g=U.d.map(([n,d])=>`<path d="${d}"><title>${n}</title></path>`).join('');
+g+=`<path class="route" d="M${EV.map(e=>C[e[0]].join(' ')).join('L')}"/>`;
+g+=EV.map((e,i)=>{const [x,y]=C[e[0]];return `<g class="flag" data-i="${i}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${e[3]}"><rect x="0" y="-46" width="3" height="46" fill="#fbf3e2"/><rect x="3" y="-46" width="34" height="22" fill="#c8102e"/><rect x="3" y="-30" width="34" height="6" fill="#0b7a3b"/><circle r="5" fill="#f3c46a"/></g>`}).join('');
+sv.innerHTML=g;
+$('#evl').innerHTML=EV.map((e,i)=>`<li data-i="${i}" tabindex="0"><div class="d">${e[1]}<small>${e[2]} 2027</small></div><div><b>${e[4]}</b><span>${e[3]} · <a href="https://www.google.com/maps/search/${encodeURIComponent(e[3]+' Uttar Pradesh')}" target="_blank" rel="noopener">रास्ता ↗</a></span></div></li>`).join('');
+const pick=i=>{document.querySelectorAll('.flag,.ev li').forEach(el=>el.classList.toggle('on',el.dataset.i==i))};
+document.addEventListener('click',e=>{const t=e.target.closest('.flag,.ev li');if(t&&!e.target.closest('a'))pick(t.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest&&e.target.closest('.flag,.ev li');if(t)pick(t.dataset.i)}});
+/* ask: postcard */
+$('#pd').innerHTML=U.d.map(([n])=>`<option${n==='Lucknow'?' selected':''}>${n}</option>`).join('');
+$('#post').onsubmit=async e=>{e.preventDefault();const f=e.target,fd=Object.fromEntries(new FormData(f));let msg;
+ if(CONFIG.askEndpoint){try{await fetch(CONFIG.askEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});msg='आपका पोस्टकार्ड पहुँच गया। धन्यवाद!'}catch(_){msg='भेजा नहीं जा सका, फिर कोशिश करें।';$('#sentmsg').textContent=msg;return}}
+ else msg='डेमो: पोस्टकार्ड अभी कहीं सेव नहीं होता। पार्टी का लिंक जुड़ते ही चालू होगा।';
+ f.classList.add('sent');setTimeout(()=>{$('#sentmsg').textContent=msg;f.reset();f.classList.remove('sent')},1300)};
+/* tabs highlight */
+const tabs=[...document.querySelectorAll('nav.tabs a')];new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'}).observe&&['news','yatra','ask'].forEach(id=>{new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}),{rootMargin:'-40% 0px -55% 0px'}).observe(document.getElementById(id))});
+</script>
+</body>
+</html>
