@@ -18,6 +18,8 @@ for d in Sample_1 House_3D_Prototype Sample_2 Sample_3 Sample_4 Sample_5 Sample_
   mkdir -p "$OUT/$d"
   (cd "$d" && tar --exclude=./tools --exclude=./.preview --exclude=./.cache --exclude='*.md' --exclude=./.gitignore --exclude=serve.sh --exclude=page.html -cf - .) | (cd "$OUT/$d" && tar -xf -)
 done
+# political portfolio template (style C)
+mkdir -p "$OUT/prototypes" && cp -r prototypes/demo62 "$OUT/prototypes/demo62"
 # the scroll intros page is written as page content: give it a full HTML document
 {
   printf '%s' '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>'

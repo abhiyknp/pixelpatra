@@ -175,6 +175,28 @@
         "app": 0
       },
       "try": "Add a student, search, sort, export, then reload: your changes stay."
+    },
+    {
+      "cats": "portfolio",
+      "group": "Political portfolios",
+      "files": 40000,
+      "setup": 14999,
+      "owner": false,
+      "best": "Politicians, candidates, MPs, MLAs and party campaigns",
+      "has": {
+        "anim": 1,
+        "shop": 0,
+        "owner": 0,
+        "app": 0
+      },
+      "id": "politic",
+      "name": "Political Portfolio",
+      "tag": "Political · Living poster",
+      "img": "politic",
+      "desc": "A campaign story told as a living poster: real photos tear apart into the next chapter, a record of work, a district map, pledges with a quiz, and WhatsApp, volunteer and missed-call sign-ups. Hindi and English.",
+      "url": "../prototypes/demo62/index.html",
+      "note": "A living-poster campaign site. Scroll slowly: each photo tears into the next chapter. The demo uses a public figure as a concept example; it is not an official website.",
+      "try": "Scroll slowly, pick your district on the map, answer the pledge quiz, switch EN/हि."
     }
   ],
   "addons": [
