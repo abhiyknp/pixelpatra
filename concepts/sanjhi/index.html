@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sanjhi · light and shadow concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d0604;color:#f6e3c0;font-family:Mukta,system-ui,sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+  .cap{position:fixed;left:0;right:0;bottom:7vh;text-align:center;pointer-events:none}
+  .cap h2{margin:0;font-family:"Yatra One",serif;font-weight:400;font-size:clamp(34px,5.4vw,72px);color:#ffd890;
+          text-shadow:0 0 28px rgba(255,150,40,.55);transition:opacity .6s}
+  .cap p{margin:.25em 0 0;font-size:clamp(15px,1.5vw,19px);color:#e9cfa3;transition:opacity .6s}
+  .hint{position:fixed;top:16px;right:18px;font-size:14px;color:#c9a97a}
+  .tag{position:fixed;top:16px;left:18px;font-size:12px;color:#9c8467}
+  @media (max-width:760px){.hint{top:auto;bottom:16px;right:0;left:0;text-align:center}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Light a diya and move it to reveal the story in shadow"></canvas>
+<div class="tag">Concept demo by Pixelpatra. Not an official website.</div>
+<div class="hint">दीया पकड़कर घुमाइए</div>
+<div class="cap"><h2 id="h"></h2><p id="s"></p></div>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),H1=document.getElementById('h'),S1=document.getElementById('s');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,dpr,L={x:0,y:0,tx:0,ty:0},user=false,idle=0,t0=performance.now();
+const N=1000,C=500;
+
+// ---------- Sanjhi stencils: paper = opaque (casts shadow), cuts = transparent (let light through) ----------
+let SID=0;
+function sheet(draw){const o=document.createElement('canvas');o.id='s'+(SID++);o.width=o.height=N;const g=o.getContext('2d');
+  g.fillStyle='#000';g.strokeStyle='#000';g.lineCap='round';g.lineJoin='round';draw(g);return o;}
+const cut=(g,f)=>{g.save();g.globalCompositeOperation='destination-out';f();g.restore();};
+const circ=(g,X,Y,r)=>{g.beginPath();g.arc(X,Y,r,0,7);g.fill();};
+
+// Deep layer: the lace frame (ring with scallops, petals and jali)
+const frame=sheet(g=>{
+  circ(g,C,C,490);
+  cut(g,()=>{circ(g,C,C,392);
+    for(let i=0;i<40;i++){const a=i/40*6.283;circ(g,C+Math.cos(a)*490,C+Math.sin(a)*490,22);}      // scalloped edge
+    for(let i=0;i<32;i++){const a=i/32*6.283;g.save();g.translate(C+Math.cos(a)*440,C+Math.sin(a)*440);g.rotate(a);
+      g.beginPath();g.ellipse(0,0,16,7,0,0,7);g.fill();g.restore();}                                    // petals
+    for(let i=0;i<64;i++){const a=(i+.5)/64*6.283;circ(g,C+Math.cos(a)*412,C+Math.sin(a)*412,5);}       // jali dots
+    for(let i=0;i<16;i++){const a=(i+.5)/16*6.283;circ(g,C+Math.cos(a)*466,C+Math.sin(a)*466,7);}
+  });
+});
+
+// Scene layers, one per chapter, clipped to the frame's opening
+function scene(draw){return sheet(g=>{g.save();g.beginPath();g.arc(C,C,396,0,7);g.clip();draw(g);g.restore();});}
+const ground=(g,y)=>{g.beginPath();g.moveTo(0,y);for(let X=0;X<=N;X+=40)g.quadraticCurveTo(X+20,y-12,X+40,y);g.lineTo(N,N);g.lineTo(0,N);g.fill();};
+
+const village=scene(g=>{
+  ground(g,800);
+  g.fillRect(260,610,70,200);                                                   // peepal trunk
+  circ(g,295,520,150);circ(g,200,560,90);circ(g,390,560,95);                    // canopy
+  cut(g,()=>{for(let i=0;i<46;i++){const a=i*2.4,r=20+(i*7)%130;g.save();g.translate(295+Math.cos(a)*r,530+Math.sin(a)*r*.75);g.rotate(a);
+    g.beginPath();g.moveTo(0,-11);g.quadraticCurveTo(9,0,0,13);g.quadraticCurveTo(-9,0,0,-11);g.fill();g.restore();}});  // leaf cuts
+  g.fillRect(560,650,200,160);g.beginPath();g.moveTo(530,660);g.lineTo(660,560);g.lineTo(790,660);g.fill();  // hut
+  cut(g,()=>{g.fillRect(600,690,46,46);g.beginPath();g.arc(700,760,26,3.14,0);g.lineTo(726,810);g.lineTo(674,810);g.fill();
+    g.fillRect(620,690,6,46);});                                                 // window and door
+  circ(g,790,330,40);cut(g,()=>{circ(g,812,316,38);});                          // crescent moon
+});
+
+const cycle=scene(g=>{
+  ground(g,815);
+  const wheel=(X,Y)=>{g.lineWidth=12;g.beginPath();g.arc(X,Y,92,0,7);g.stroke();g.lineWidth=3;
+    for(let i=0;i<18;i++){const a=i/18*6.283;g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.cos(a)*90,Y+Math.sin(a)*90);g.stroke();}circ(g,X,Y,10);};
+  wheel(330,700);wheel(680,700);
+  g.lineWidth=13;g.beginPath();g.moveTo(330,700);g.lineTo(470,700);g.lineTo(610,560);g.lineTo(440,560);g.lineTo(330,700);
+  g.moveTo(470,700);g.lineTo(420,520);g.moveTo(610,560);g.lineTo(680,700);g.moveTo(600,560);g.lineTo(590,500);g.lineTo(640,490);g.stroke();
+  g.lineWidth=9;g.beginPath();g.moveTo(385,520);g.lineTo(455,520);g.stroke();                              // seat
+  // rider
+  circ(g,470,300,42);g.lineWidth=34;g.beginPath();g.moveTo(462,350);g.lineTo(430,500);g.stroke();
+  g.lineWidth=20;g.beginPath();g.moveTo(455,380);g.lineTo(560,440);g.lineTo(620,495);g.stroke();
+  g.beginPath();g.moveTo(430,500);g.lineTo(500,600);g.lineTo(470,700);g.stroke();
+  g.beginPath();g.moveTo(430,500);g.lineTo(520,560);g.lineTo(540,650);g.stroke();
+  g.beginPath();g.ellipse(472,268,46,22,0,3.1,6.3);g.fill();                                               // cap
+});
+
+const jan=scene(g=>{
+  ground(g,880);
+  let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+  for(let row=0;row<4;row++){const y=640+row*70,r=26+row*5;
+    for(let X=row%2?40:80;X<N;X+=r*2.4+rnd()*14){circ(g,X,y,r);g.beginPath();g.ellipse(X,y+r*2.1,r*1.6,r*1.4,0,0,7);g.fill();
+      if(rnd()<.18){g.lineWidth=9;g.beginPath();g.moveTo(X+r,y+r);g.lineTo(X+r*1.6,y-r*1.6);g.stroke();circ(g,X+r*1.7,y-r*1.8,10);}   // raised hand
+      if(row===0&&rnd()<.22){g.lineWidth=5;g.beginPath();g.moveTo(X-r,y+r*.5);g.lineTo(X-r,y-150);g.stroke();
+        g.beginPath();g.moveTo(X-r,y-150);g.lineTo(X-r+70,y-128);g.lineTo(X-r,y-104);g.fill();}}}                                       // flags
+  cut(g,()=>{for(let i=0;i<30;i++){const X=40+rnd()*920,Y=170+rnd()*260;circ(g,X,Y,2+rnd()*3);}});
+});
+
+const lucknow=scene(g=>{
+  ground(g,820);
+  const dome=(X,y,w)=>{g.beginPath();g.moveTo(X-w,y);g.quadraticCurveTo(X-w,y-w*1.25,X,y-w*1.55);g.quadraticCurveTo(X+w,y-w*1.25,X+w,y);g.fill();
+    g.fillRect(X-3,y-w*1.55-34,6,34);circ(g,X,y-w*1.55-38,6);};
+  const minar=(X,y,h)=>{g.fillRect(X-13,y-h,26,h);dome(X,y-h,20);for(let k=1;k<4;k++)g.fillRect(X-20,y-h*k/4,40,8);};
+  g.fillRect(250,560,500,260);dome(500,560,130);dome(330,560,52);dome(670,560,52);
+  g.fillRect(150,660,700,160);dome(205,660,34);dome(795,660,34);                // wings of the assembly building
+  cut(g,()=>{for(let i=0;i<5;i++){const X=310+i*95;g.beginPath();g.moveTo(X,820);g.lineTo(X,700);g.arc(X+30,700,30,3.14,0);g.lineTo(X+60,820);g.fill();}
+    for(let i=0;i<9;i++)g.fillRect(272+i*52,600,22,40);});
+  g.save();g.translate(C,330);for(let i=0;i<22;i++){g.rotate(6.283/22);g.beginPath();g.moveTo(-6,-120);g.lineTo(0,-210);g.lineTo(6,-120);g.fill();}g.restore();
+});
+
+const CH=[
+  {img:village,h:'सैफई',s:'1 जुलाई 1973, इटावा का एक गाँव'},
+  {img:cycle,h:'साइकिल',s:'एक सवारी, जो सफ़र बन गई'},
+  {img:jan,h:'जनता',s:'जिनके बीच से रास्ता निकला'},
+  {img:lucknow,h:'लखनऊ',s:'2012, उत्तर प्रदेश के मुख्यमंत्री'}];
+
+// Plaster wall texture
+let wall;
+function makeWall(){wall=document.createElement('canvas');wall.width=W*dpr;wall.height=H*dpr;const g=wall.getContext('2d'),id=g.createImageData(wall.width,wall.height),d=id.data;
+  for(let i=0;i<d.length;i+=4){const n=200+Math.random()*30;d[i]=n;d[i+1]=n*.86;d[i+2]=n*.66;d[i+3]=255;}g.putImageData(id,0,0);}
+
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  makeWall();if(!user){L.x=L.tx=W*.18;L.y=L.ty=H*.62;}}
+
+// ---------- render: light the wall, then cast each stencil's shadow from the diya ----------
+const SOFT=new Map();
+function soft(img,depth,size){const key=img.id+'|'+depth+'|'+Math.round(size);if(SOFT.has(key))return SOFT.get(key);
+  const o=document.createElement('canvas');o.width=o.height=N;const g=o.getContext('2d');g.filter=`blur(${(depth*9*N/size).toFixed(1)}px)`;g.drawImage(img,0,0);SOFT.set(key,o);return o;}
+const tmp=document.createElement('canvas'),tg=tmp.getContext('2d');
+function cast(img,depth,alpha,size){
+  // A point light at the diya; a stencil nearer the light throws a larger shadow, shifted away from it.
+  const k=1/(1-depth),cx=W/2+(W/2-L.x)*depth*1.1,cy=H*.46+(H*.46-L.y)*depth*.9,s=size*k;
+  tmp.width=W*dpr;tmp.height=H*dpr;tg.setTransform(dpr,0,0,dpr,0,0);
+  tg.drawImage(soft(img,depth,size),cx-s/2,cy-s/2,s,s);
+  x.save();x.globalAlpha=alpha;x.globalCompositeOperation='multiply';
+  tg.globalCompositeOperation='source-in';tg.fillStyle='#1a0703';tg.fillRect(0,0,W,H);tg.globalCompositeOperation='source-over';
+  x.setTransform(1,0,0,1,0,0);x.drawImage(tmp,0,0);x.restore();}
+
+function frameDraw(now){
+  const t=(now-t0)/1000;
+  if(!user&&!still){L.tx=W*(.5+.38*Math.sin(t*.22-1.2));L.ty=H*(.66+.06*Math.sin(t*.5));}                 // gentle demo drift until touched
+  L.x+=(L.tx-L.x)*.12;L.y+=(L.ty-L.y)*.12;
+  const fl=1+.04*Math.sin(t*13)+.03*Math.sin(t*7.3);                                                      // flame flicker
+  // wall + warm pool of light
+  x.setTransform(1,0,0,1,0,0);x.drawImage(wall,0,0);x.setTransform(dpr,0,0,dpr,0,0);
+  x.globalCompositeOperation='multiply';
+  const R=Math.max(W,H)*.95*fl,G=x.createRadialGradient(L.x,L.y,0,L.x,L.y,R);
+  G.addColorStop(0,'#ffcf7a');G.addColorStop(.25,'#e48a32');G.addColorStop(.6,'#5a1c08');G.addColorStop(1,'#0c0402');
+  x.fillStyle=G;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+  // which chapter: the diya's sideways position moves through time
+  const size=Math.min(W*.92,H*.78),p=Math.min(Math.max(L.x/W,0),.999)*CH.length,i=Math.floor(p),f=p-i;
+  const wA=f<.7?1:1-(f-.7)/.3,wB=1-wA;
+  cast(frame,.34,.9,size);
+  cast(CH[i].img,.18,.92*wA,size);
+  if(i+1<CH.length&&wB>0)cast(CH[i+1].img,.18,.92*wB,size);
+  const cur=CH[wA>=.5?i:Math.min(i+1,CH.length-1)];
+  if(H1.textContent!==cur.h){H1.textContent=cur.h;S1.textContent=cur.s;}
+  // the diya
+  x.save();x.translate(L.x,L.y);
+  const halo=x.createRadialGradient(0,-26,0,0,-26,70*fl);halo.addColorStop(0,'rgba(255,214,120,.95)');halo.addColorStop(1,'rgba(255,140,40,0)');
+  x.fillStyle=halo;x.beginPath();x.arc(0,-26,70*fl,0,7);x.fill();
+  x.fillStyle='#fff3c4';x.beginPath();x.moveTo(0,-52*fl);x.quadraticCurveTo(11,-24,0,-14);x.quadraticCurveTo(-11,-24,0,-52*fl);x.fill();
+  x.fillStyle='#8a3a12';x.beginPath();x.moveTo(-34,-12);x.quadraticCurveTo(0,30,34,-12);x.quadraticCurveTo(0,0,-34,-12);x.fill();
+  x.fillStyle='#c4622a';x.beginPath();x.ellipse(0,-12,34,7,0,0,7);x.fill();
+  x.restore();
+  requestAnimationFrame(frameDraw);
+}
+const mv=e=>{const q=e.touches?e.touches[0]:e;user=true;L.tx=q.clientX;L.ty=Math.max(q.clientY,H*.35);};
+addEventListener('pointermove',mv);addEventListener('pointerdown',mv);addEventListener('touchmove',mv,{passive:true});
+addEventListener('resize',resize);resize();requestAnimationFrame(frameDraw);
+})();
+</script>
+</body>
+</html>
